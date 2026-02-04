@@ -1,0 +1,9 @@
+| توضیحات | نام تست در فایل                                               | شماره در صورت‌سؤال                                                                                                                           |
+| ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| تست‌کیس 1          | `test_create_db_and_set_row_factory`                          | ساخت DB و تنظیم `row_factory`                                                                                                   |
+| تست‌کیس 2          | `test_create_albums_table`                                    | ایجاد جدول `albums` با قیود خواسته‌شده                                                                                          |
+| تست‌کیس 3          | `test_insert_four_albums_is_parametrized_and_correct`         | INSERT چهار آلبوم نمونه (پارامتری)                                                                                              |
+| تست‌کیس 3-b        | `test_insert_four_iranian_albums_is_parametrized_and_correct` | INSERT چهار آلبوم ایرانی (پارامتری)                                                                                             |
+| تست‌کیس 4          | `test_update_year_for_21_is_parametrized_and_idempotent`      | UPDATE «21 → 2011» (دو بار، idempotent)                                                                                         |
+| تست‌کیس 4-b        | `test_update_any_year_parametrized`                           | UPDATE عمومی (پارامتری) شامل سناریوهای: `("Thriller", 1983)` و `("Random Access Memories", 2013)`؛ همچنین دوباره `("21", 2011)` |
+| تست‌کیس 5          | `test_select_and_print_formatted_only_title_year`             | SELECT فقط `title, year` و چاپ `YEAR - TITLE`                                                                                   |

@@ -1,0 +1,29 @@
+import pandas as pd
+
+def read_grades_csv(filepath):
+    return pd.read_csv(filepath)
+
+def compute_student_averages(df):
+    # نرمال‌سازی نام‌ها برای جلوگیری از تفاوت در حروف کوچک/بزرگ
+    df['Name'] = df['Name'].str.lower()
+    return df.groupby(['StudentID', 'Name'])['Grade'].mean().reset_index(name='AverageGrade')
+
+def compute_subject_averages(df):
+    return df.groupby('Subject')['Grade'].mean().reset_index(name='AverageGrade')
+
+def get_top_students(df, threshold=17):
+    avg_df = compute_student_averages(df)
+    return avg_df[avg_df['AverageGrade'] > threshold]
+
+def get_top_subjects(df, top_n=3):
+    subject_avg = compute_subject_averages(df)
+    sorted_avg = subject_avg.sort_values(by='AverageGrade', ascending=False)
+    return sorted_avg.head(top_n)
+
+def export_to_excel(dfd, path='file.xlsx'):
+    if isinstance(dfd, dict):
+        with pd.ExcelWriter(path) as writer:
+            for sheet_name, df in dfd.items():
+                df.to_excel(writer, sheet_name=sheet_name, index=False)
+    elif isinstance(dfd, pd.DataFrame):
+        dfd.to_excel(path, index=False)

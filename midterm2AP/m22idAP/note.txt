@@ -1,0 +1,6 @@
+...
+python -m pytest test_Q1.py   # Tests for Question 1 (Multithreading)
+python -m pytest test_Q2.py   # Tests for Question 2 (Pandas Data Analysis)
+python -m pytest test_Q3.py   # Tests for Question 3 (Object-Oriented Banking System)
+python -m pytest test_Q4.py   # Tests for Question 4 (SQLite Database Operations)
+...
